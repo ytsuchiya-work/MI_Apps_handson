@@ -65,7 +65,7 @@ else:
 # 認証設定
 st.divider()
 with st.expander("🔐 Databricks認証設定", expanded=False):
-    databricks_token = st.text_input("Databricks APIトークン", value=f"{databricks_token}", type="password", help="Databricksワークスペースのアクセストークンを入力してください")
+    databricks_token = st.text_input("Databricks APIトークン", value=f"{os.getenv('TOKEN')}", type="password", help="Databricksワークスペースのアクセストークンを入力してください")
 
 # シミュレーションボタン
 st.divider()
@@ -90,7 +90,7 @@ if st.button("計算", type="primary", use_container_width=True):
         with st.spinner("モデルサービングエンドポイントに送信中..."):
             try:
                 # エンドポイントURL
-                endpoint_url = "https://e2-demo-tokyo.cloud.databricks.com/serving-endpoints/mii-endpoint/invocations"
+                endpoint_url = f"{os.getenv('model_endpoint')}"
                 
                 # リクエストヘッダー
                 headers = {

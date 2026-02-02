@@ -1,4 +1,16 @@
 # Databricks notebook source
+# MAGIC %pip install mlflow
+
+# COMMAND ----------
+
+# MAGIC %restart_python
+
+# COMMAND ----------
+
+# MAGIC %run ./config
+
+# COMMAND ----------
+
 # データ処理（os, time, numpy, pandas）、前処理・学習・評価（scikit-learn系）、モデル管理（mlflow系）をimport
 import os
 import time
@@ -11,26 +23,26 @@ from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import mean_absolute_error, r2_score, accuracy_score, f1_score
 from sklearn.utils.validation import check_is_fitted
-from mlflow.models import infer_signature
 
 import mlflow
 import mlflow.sklearn
 from mlflow.tracking import MlflowClient
+from mlflow.models import infer_signature
 
-# カタログ・スキーマ名を設定し、モデル名・予測テーブル名・CSVパスを定義、CSVの存在を確認
-
-CATALOG = "japan_sa_hunter"
-SCHEMA  = "mi"
+# モデル名・予測テーブル名・CSVパスを定義、CSVの存在を確認
 MODEL_NAME_CLS = f"{CATALOG}.{SCHEMA}.mi_phase_logreg"
 PRED_TABLE      = f"{CATALOG}.{SCHEMA}.mi_predictions"
-
-CSV_PATH = f"/Volumes/japan_sa_hunter/mi/vol/materials.csv"
+CSV_PATH = f"/Volumes/{CATALOG}/{SCHEMA}/{VOLUME}/materials.csv"
 assert os.path.exists(CSV_PATH), f"CSVが見つかりません: {CSV_PATH}"
 
 # 指定したカタログとスキーマが存在しなければ、Spark SQLで新規作成 ----------
 
 spark.sql(f"CREATE CATALOG IF NOT EXISTS {CATALOG}")
 spark.sql(f"CREATE SCHEMA  IF NOT EXISTS {CATALOG}.{SCHEMA}")
+
+print(f"✅ CATALOG: {CATALOG}, SCHEMA: {SCHEMA}")
+
+# COMMAND ----------
 
 # CSVを読み込み、成分比Comp_A/B/Cを合計1になるよう正規化し、正しく正規化されたか検証
 

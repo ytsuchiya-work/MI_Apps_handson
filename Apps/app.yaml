@@ -3,3 +3,9 @@ command: [
   "run",
   "app.py"
 ]
+
+env:
+  - name: TOKEN
+    value: ''
+  - name: model_endpoint
+    value: ''
