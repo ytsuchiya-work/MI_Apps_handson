@@ -29,18 +29,13 @@ import mlflow.sklearn
 from mlflow.tracking import MlflowClient
 from mlflow.models import infer_signature
 
+print(f"✅ CATALOG: {CATALOG}, SCHEMA: {SCHEMA}")
+
 # モデル名・予測テーブル名・CSVパスを定義、CSVの存在を確認
 MODEL_NAME_CLS = f"{CATALOG}.{SCHEMA}.mi_phase_logreg"
 PRED_TABLE      = f"{CATALOG}.{SCHEMA}.mi_predictions"
 CSV_PATH = f"/Volumes/{CATALOG}/{SCHEMA}/{VOLUME}/materials.csv"
 assert os.path.exists(CSV_PATH), f"CSVが見つかりません: {CSV_PATH}"
-
-# 指定したカタログとスキーマが存在しなければ、Spark SQLで新規作成 ----------
-
-spark.sql(f"CREATE CATALOG IF NOT EXISTS {CATALOG}")
-spark.sql(f"CREATE SCHEMA  IF NOT EXISTS {CATALOG}.{SCHEMA}")
-
-print(f"✅ CATALOG: {CATALOG}, SCHEMA: {SCHEMA}")
 
 # COMMAND ----------
 
